@@ -21,6 +21,7 @@ import { LightboxModal } from '../components/common/LightboxModal';
 import { EnquiryForm } from '../components/enquiry/EnquiryForm';
 import { WhatsAppButton } from '../components/enquiry/WhatsAppButton';
 import { DisclaimerBanner } from '../components/common/DisclaimerBanner';
+import { SafeImage } from '../components/common/SafeImage';
 import { api } from '../services/api';
 import { fallbackApartments } from '../data/demoData';
 
@@ -203,10 +204,11 @@ export const ApartmentDetails = () => {
                 onClick={() => setLightboxOpen(true)}
                 className="relative aspect-[16/10] rounded overflow-hidden bg-charcoal-900 cursor-pointer img-zoom-container group border border-cream-200"
               >
-                <img
+                <SafeImage
                   src={mainImage}
                   alt={title}
                   className="w-full h-full object-cover"
+                  fallbackSrc="/images/placeholder-luxury.svg"
                 />
                 <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
                   <span className="px-4 py-2 bg-emerald-950/90 text-gold-300 text-xs font-semibold rounded backdrop-blur-sm border border-gold-500/40">
@@ -229,7 +231,12 @@ export const ApartmentDetails = () => {
                           : 'border-cream-300 hover:border-gold-400 opacity-75 hover:opacity-100'
                       }`}
                     >
-                      <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                      <SafeImage
+                        src={img}
+                        alt={`Thumbnail ${idx + 1}`}
+                        className="w-full h-full object-cover"
+                        fallbackSrc="/images/placeholder-luxury.svg"
+                      />
                     </button>
                   ))}
                 </div>
@@ -243,7 +250,7 @@ export const ApartmentDetails = () => {
               </h2>
               <div className="h-0.5 w-12 bg-gold-600 my-2" />
               <p className="text-xs sm:text-sm text-charcoal-700 leading-relaxed whitespace-pre-line">
-                {description || 'A thoughtfully presented residential layout in Qatar Heights, Danish Abad, Peshawar. Designed for comfort, spatial balance, and modern privacy.'}
+                {description || 'A thoughtfully presented property by ZamunG Kor Real Estate & Builders.'}
               </p>
             </div>
 

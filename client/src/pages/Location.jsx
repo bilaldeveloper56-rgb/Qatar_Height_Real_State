@@ -37,10 +37,10 @@ export const Location = () => {
             Peshawar, Khyber Pakhtunkhwa
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white mb-3">
-            Find Qatar Heights
+            Areas We Serve (Demo)
           </h1>
           <p className="text-xs sm:text-sm text-cream-200/80 max-w-2xl mx-auto leading-relaxed">
-            Situated in Danish Abad, Peshawar. Exploring the surrounding urban setting, arterial roads, and residential neighborhood benefits.
+            Service coverage and office locations to be confirmed by ZamunG Kor.
           </p>
         </div>
       </section>
@@ -101,11 +101,11 @@ export const Location = () => {
                   </div>
 
                   <h3 className="font-serif text-xl font-bold text-emerald-950 mb-1">
-                    Danish Abad • Peshawar
+                    Demo Area
                   </h3>
 
                   <p className="text-xs text-charcoal-700 leading-relaxed mb-5">
-                    Exact project location to be confirmed by management. Interactive GPS coordinates and site boundaries will be populated upon official onboarding.
+                    Map location is illustrative. Actual office/property locations to be confirmed by ZamunG Kor.
                   </p>
 
                   <div className="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300">

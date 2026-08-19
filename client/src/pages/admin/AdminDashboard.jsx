@@ -71,13 +71,13 @@ export const AdminDashboard = () => {
     setIsSaving(true);
     try {
       const res = await api.createApartment(formData);
-      showNotification('Demo apartment created successfully!', 'success');
+      showNotification('Demo property created successfully!', 'success');
       setIsAddModalOpen(false);
       loadDashboardData();
       fetchApartments();
       fetchStats();
     } catch (err) {
-      showNotification(err.message || 'Failed to create apartment', 'error');
+      showNotification(err.message || 'Failed to create property', 'error');
     } finally {
       setIsSaving(false);
     }
@@ -114,10 +114,10 @@ export const AdminDashboard = () => {
             </span>
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
-            Qatar Heights Property Dashboard
+            ZamunG Kor — Admin Dashboard
           </h2>
           <p className="text-xs sm:text-sm text-cream-300/80 max-w-xl">
-            Live management of apartment inventory, customer enquiry records, and project assets. All apartment, availability, and enquiry records shown here are demonstration data.
+            Live management of property inventory, customer enquiry records, and project assets. All property, availability, and enquiry records shown here are demonstration data.
           </p>
         </div>
 
@@ -127,7 +127,7 @@ export const AdminDashboard = () => {
             className="px-4 py-2.5 bg-gold-600 hover:bg-gold-500 text-emerald-950 font-semibold text-xs rounded flex items-center gap-2 shadow-sm transition-all"
           >
             <Plus className="w-4 h-4" />
-            <span>Add Demo Apartment</span>
+            <span>Add Demo Property</span>
           </button>
 
           <Link
@@ -261,12 +261,12 @@ export const AdminDashboard = () => {
           )}
         </div>
 
-        {/* Quick Apartment List Preview (5 cols) */}
+        {/* Quick Property List Preview (5 cols) */}
         <div className="lg:col-span-5 bg-white rounded-sm border border-cream-300 shadow-sm p-6 space-y-4">
           <div className="flex items-center justify-between pb-4 border-b border-cream-200">
             <div>
               <h3 className="font-serif text-lg font-bold text-emerald-950">
-                Apartment Inventory
+                Property Inventory
               </h3>
               <span className="text-xs text-charcoal-500">Live units summary</span>
             </div>

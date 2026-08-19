@@ -12,11 +12,12 @@ export const ApartmentModal = ({
 
   const [formData, setFormData] = useState({
     title: '',
-    type: '2 Bedroom',
+    propertyType: '2 Bedroom',
+    purpose: 'Buy',
     bedrooms: 2,
     bathrooms: 2,
     floor: 1,
-    area: 'To be confirmed (Approx. 1,150 sq.ft)',
+    area: 'To be confirmed',
     status: 'Available',
     priceNote: 'Price: Contact for current information',
     description: '',
@@ -32,7 +33,8 @@ export const ApartmentModal = ({
     if (apartment) {
       setFormData({
         title: apartment.title || '',
-        type: apartment.type || '2 Bedroom',
+        propertyType: apartment.propertyType || apartment.type || '2 Bedroom',
+        purpose: apartment.purpose || 'Buy',
         bedrooms: apartment.bedrooms ?? 2,
         bathrooms: apartment.bathrooms ?? 2,
         floor: apartment.floor ?? 1,
@@ -46,11 +48,12 @@ export const ApartmentModal = ({
     } else {
       setFormData({
         title: '',
-        type: '2 Bedroom',
+        propertyType: '2 Bedroom',
+        purpose: 'Buy',
         bedrooms: 2,
         bathrooms: 2,
         floor: 1,
-        area: 'To be confirmed (Approx. 1,150 sq.ft)',
+        area: 'To be confirmed',
         status: 'Available',
         priceNote: 'Price: Contact for current information',
         description: '',
@@ -108,10 +111,10 @@ export const ApartmentModal = ({
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.title.trim()) {
-      setError('Please enter a descriptive apartment title.');
+      setError('Please enter a descriptive property title.');
       return;
     }
-    onSubmit(formData);
+    onSubmit({ ...formData, type: formData.propertyType }); // Backward compatibility for `type`
   };
 
   return (
@@ -125,10 +128,10 @@ export const ApartmentModal = ({
         <div className="p-5 border-b border-cream-300 flex items-center justify-between bg-cream-50">
           <div>
             <h3 className="font-serif text-xl font-bold text-emerald-950">
-              {isEdit ? 'Edit Demo Apartment' : 'Add New Demo Apartment'}
+              {isEdit ? 'Edit Demo Property' : 'Add New Demo Property'}
             </h3>
             <span className="text-xs text-charcoal-500">
-              {isEdit ? `Updating unit ID: ${apartment.id || apartment._id}` : 'Create a new unit for Qatar Heights demo'}
+              {isEdit ? `Updating unit ID: ${apartment.id || apartment._id}` : 'Create a new unit for ZamunG Kor demo'}
             </span>
           </div>
           <button
@@ -150,31 +153,36 @@ export const ApartmentModal = ({
           {/* Title */}
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-1">
-              Apartment Title / Unit Code *
+              Property Title / Unit Code *
             </label>
             <input
               type="text"
               name="title"
               value={formData.title}
               onChange={handleChange}
-              placeholder="e.g. Demo Unit B-205 (2 Bedroom Corner Residence)"
+              placeholder="e.g. Luxury Villa, House 42"
               className="w-full px-3 py-2 text-sm bg-cream-50 border border-cream-300 rounded focus:outline-none focus:ring-1 focus:ring-gold-500"
               required
             />
           </div>
 
-          {/* Grid row 1: Type, Status, Floor */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-1">
-                Type *
+                Property Type *
               </label>
               <select
-                name="type"
-                value={formData.type}
+                name="propertyType"
+                value={formData.propertyType}
                 onChange={handleChange}
                 className="w-full px-3 py-2 text-sm bg-cream-50 border border-cream-300 rounded focus:outline-none focus:ring-1 focus:ring-gold-500"
               >
+                <option value="Apartment">Apartment</option>
+                <option value="House">House</option>
+                <option value="Plot">Plot</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Shop">Shop</option>
+                <option value="Office">Office</option>
                 <option value="Studio">Studio</option>
                 <option value="1 Bedroom">1 Bedroom</option>
                 <option value="2 Bedroom">2 Bedroom</option>
@@ -185,6 +193,23 @@ export const ApartmentModal = ({
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-1">
+                Purpose *
+              </label>
+              <select
+                name="purpose"
+                value={formData.purpose}
+                onChange={handleChange}
+                className="w-full px-3 py-2 text-sm bg-cream-50 border border-cream-300 rounded focus:outline-none focus:ring-1 focus:ring-gold-500"
+              >
+                <option value="Buy">Buy</option>
+                <option value="Rent">Rent</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-1">
                 Status *
               </label>
               <select
@@ -193,15 +218,17 @@ export const ApartmentModal = ({
                 onChange={handleChange}
                 className="w-full px-3 py-2 text-sm bg-cream-50 border border-cream-300 rounded focus:outline-none focus:ring-1 focus:ring-gold-500"
               >
-                <option value="Available">Available (Demo)</option>
-                <option value="Reserved">Reserved (Demo)</option>
-                <option value="Sold">Sold (Demo)</option>
+                <option value="Available">Available</option>
+                <option value="Reserved">Reserved</option>
+                <option value="Sold">Sold</option>
+                <option value="Rented">Rented</option>
+                <option value="Draft">Draft</option>
               </select>
             </div>
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-1">
-                Floor *
+                Floor (if applicable)
               </label>
               <input
                 type="number"
@@ -211,7 +238,6 @@ export const ApartmentModal = ({
                 value={formData.floor}
                 onChange={handleChange}
                 className="w-full px-3 py-2 text-sm bg-cream-50 border border-cream-300 rounded focus:outline-none focus:ring-1 focus:ring-gold-500"
-                required
               />
             </div>
           </div>
@@ -275,7 +301,7 @@ export const ApartmentModal = ({
               rows={3}
               value={formData.description}
               onChange={handleChange}
-              placeholder="Describe the architectural layout, orientation, and unique characteristics..."
+              placeholder="Describe the property..."
               className="w-full px-3 py-2 text-sm bg-cream-50 border border-cream-300 rounded focus:outline-none focus:ring-1 focus:ring-gold-500"
             />
           </div>
@@ -290,7 +316,7 @@ export const ApartmentModal = ({
                 type="url"
                 value={imageUrlInput}
                 onChange={(e) => setImageUrlInput(e.target.value)}
-                placeholder="Paste high-res image URL (e.g. Unsplash architecture link)..."
+                placeholder="Paste high-res image URL..."
                 className="flex-1 px-3 py-1.5 text-xs bg-cream-50 border border-cream-300 rounded focus:outline-none focus:ring-1 focus:ring-gold-500"
               />
               <button
@@ -372,7 +398,7 @@ export const ApartmentModal = ({
             className="px-5 py-2 text-xs font-semibold bg-gold-600 hover:bg-gold-500 text-emerald-950 rounded flex items-center gap-2 shadow-sm disabled:opacity-50"
           >
             {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-            <span>{isEdit ? 'Save Changes' : 'Create Demo Apartment'}</span>
+            <span>{isEdit ? 'Save Changes' : 'Create Demo Property'}</span>
           </button>
         </div>
       </div>

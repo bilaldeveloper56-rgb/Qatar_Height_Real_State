@@ -19,7 +19,7 @@ export const NotFound = () => {
       </h1>
 
       <p className="text-xs sm:text-sm text-charcoal-600 max-w-md mb-8 leading-relaxed">
-        The page or property resource you requested could not be located in the Qatar Heights demonstration portal.
+        The page or property resource you requested could not be located in the ZamunG Kor demonstration portal.
       </p>
 
       <Button to="/" variant="primary" size="md" icon={ArrowLeft} iconPosition="left">

@@ -22,8 +22,9 @@ const getGallery = async (req, res, next) => {
 // @access  Private/Admin
 const addGalleryItem = async (req, res, next) => {
   try {
-    const { title, category, image, altText } = req.body;
-    if (!title || !category || !image) {
+    const { title, category, image, imageUrl, altText } = req.body;
+    const resolvedImage = image || imageUrl;
+    if (!title || !category || !resolvedImage) {
       return res.status(400).json({
         success: false,
         message: 'Title, category, and image URL are required'
@@ -33,7 +34,7 @@ const addGalleryItem = async (req, res, next) => {
     const newItem = await DataStore.addGalleryItem({
       title,
       category,
-      image,
+      image: resolvedImage,
       altText: altText || title
     });
 

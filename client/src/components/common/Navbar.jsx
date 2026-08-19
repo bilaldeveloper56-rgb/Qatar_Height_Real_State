@@ -24,11 +24,12 @@ export const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
+    { name: 'Properties', path: '/properties' },
+    { name: 'Services', path: '/services' },
     { name: 'About', path: '/about' },
-    { name: 'Apartments', path: '/apartments' },
-    { name: 'Amenities', path: '/amenities' },
+    { name: 'Agents', path: '/agents' },
+    { name: 'Projects', path: '/projects' },
     { name: 'Gallery', path: '/gallery' },
-    { name: 'Location', path: '/location' },
     { name: 'Contact', path: '/contact' }
   ];
 
@@ -56,12 +57,10 @@ export const Navbar = () => {
             </div>
             <div className="flex flex-col">
               <span className="font-display text-lg sm:text-xl font-bold tracking-widest text-cream-50 uppercase leading-none">
-                Qatar Heights
+                ZamunG Kor
               </span>
               <span className="text-[10px] tracking-wider uppercase text-gold-400 font-medium mt-0.5 flex items-center gap-1">
-                <span>Danish Abad</span>
-                <span className="text-cream-400/60">•</span>
-                <span>Peshawar</span>
+                <span>Real Estate & Builders</span>
               </span>
             </div>
           </Link>
@@ -98,13 +97,13 @@ export const Navbar = () => {
             </Link>
 
             <Button
-              to="/contact"
+              to="/properties"
               variant="gold"
               size="sm"
-              icon={PhoneCall}
+              icon={Building2}
               iconPosition="left"
             >
-              Request Information
+              Find a Property
             </Button>
           </div>
 
@@ -150,13 +149,13 @@ export const Navbar = () => {
 
             <div className="pt-2 border-t border-emerald-900/60 flex flex-col gap-2.5">
               <Button
-                to="/contact"
+                to="/properties"
                 variant="gold"
                 size="md"
                 className="w-full"
-                icon={PhoneCall}
+                icon={Building2}
               >
-                Request Information
+                Find a Property
               </Button>
             </div>
           </div>

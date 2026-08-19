@@ -5,21 +5,29 @@ import { useNotification } from '../../context/NotificationContext';
 
 export const EnquiryForm = ({
   defaultApartmentType = 'General Enquiry',
+  defaultPropertyType = null,
   apartmentId = null,
+  propertyId = null,
   apartmentTitle = null,
+  propertyTitle = null,
   className = ''
 }) => {
   const { showNotification } = useNotification();
+
+  const activeTitle = propertyTitle || apartmentTitle;
+  const activeId = propertyId || apartmentId || '';
+  const activeType = defaultPropertyType || defaultApartmentType;
 
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
-    apartmentType: defaultApartmentType,
-    apartmentId: apartmentId || '',
-    message: apartmentTitle
-      ? `Hello, I would like to request project information, floor plans, and official updates for ${apartmentTitle} in Danish Abad, Peshawar.`
-      : 'Hello, I am interested in learning more about the Qatar Heights residential project in Danish Abad, Peshawar.'
+    preferredContact: 'Phone',
+    apartmentType: activeType,
+    apartmentId: activeId,
+    message: activeTitle
+      ? `Hello, I would like to request property information, floor plans, and official updates for ${activeTitle} in Peshawar.`
+      : 'Hello, I am interested in learning more about the ZamunG Kor property listings and projects in Peshawar.'
   });
 
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
@@ -70,6 +78,7 @@ export const EnquiryForm = ({
         name: '',
         phone: '',
         email: '',
+        preferredContact: 'Phone',
         apartmentType: defaultApartmentType,
         apartmentId: apartmentId || '',
         message: ''
@@ -88,10 +97,10 @@ export const EnquiryForm = ({
           Direct Project Communication
         </span>
         <h3 className="font-serif text-2xl font-bold text-emerald-950">
-          Request Apartment Information
+          Request Property Information
         </h3>
         <p className="text-xs text-charcoal-600 mt-1">
-          Submit your contact details to receive official project brochures, floor plans, and verified updates.
+          Submit your contact details to receive official brochures, floor plans, and verified updates.
         </p>
       </div>
 
@@ -187,24 +196,41 @@ export const EnquiryForm = ({
             </div>
           </div>
 
-          {/* Unit Type Selection */}
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-1">
-              Apartment Type Preference
-            </label>
-            <select
-              name="apartmentType"
-              value={formData.apartmentType}
-              onChange={handleChange}
-              className="w-full px-3.5 py-2.5 text-sm bg-cream-50/60 border border-cream-300 rounded-sm focus:outline-none focus:ring-1 focus:ring-gold-500 focus:border-gold-500 transition-all"
-            >
-              <option value="Studio">Studio Apartment</option>
-              <option value="1 Bedroom">1 Bedroom Residence</option>
-              <option value="2 Bedroom">2 Bedroom Residence</option>
-              <option value="3 Bedroom">3 Bedroom Residence</option>
-              <option value="Penthouse">Penthouse Suite</option>
-              <option value="General Enquiry">General Project Enquiry</option>
-            </select>
+          {/* Preferred Contact & Unit Type */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-1">
+                Preferred Contact
+              </label>
+              <select
+                name="preferredContact"
+                value={formData.preferredContact}
+                onChange={handleChange}
+                className="w-full px-3.5 py-2.5 text-sm bg-cream-50/60 border border-cream-300 rounded-sm focus:outline-none focus:ring-1 focus:ring-gold-500 focus:border-gold-500 transition-all"
+              >
+                <option value="Phone">Phone</option>
+                <option value="Email">Email</option>
+                <option value="WhatsApp">WhatsApp</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-1">
+                Property Type Preference
+              </label>
+              <select
+                name="apartmentType"
+                value={formData.apartmentType}
+                onChange={handleChange}
+                className="w-full px-3.5 py-2.5 text-sm bg-cream-50/60 border border-cream-300 rounded-sm focus:outline-none focus:ring-1 focus:ring-gold-500 focus:border-gold-500 transition-all"
+              >
+                <option value="Apartment">Apartment</option>
+                <option value="House">House</option>
+                <option value="Plot">Plot</option>
+                <option value="Commercial">Commercial Space</option>
+                <option value="General Enquiry">General Project Enquiry</option>
+              </select>
+            </div>
           </div>
 
           {/* Message */}

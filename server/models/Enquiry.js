@@ -44,7 +44,11 @@ const enquirySchema = new mongoose.Schema(
     isDemo: {
       type: Boolean,
       default: true
-    }
+    },
+    preferredContact: { type: String, enum: ['Phone', 'Email', 'WhatsApp'], default: 'Email' },
+    assignedAgent: { type: String, default: '' },
+    notes: { type: String, default: '' },
+    purpose: { type: String, default: '' }
   },
   {
     timestamps: true

@@ -1,5 +1,5 @@
 const validateEnquiryInput = (req, res, next) => {
-  const { name, phone, email, apartmentType, message } = req.body;
+  const { name, phone, email, apartmentType, propertyType, message, preferredContact } = req.body;
   const errors = [];
 
   if (!name || typeof name !== 'string' || name.trim().length < 2) {
@@ -15,9 +15,20 @@ const validateEnquiryInput = (req, res, next) => {
     errors.push('A valid email address is required');
   }
 
-  const validTypes = ['Studio', '1 Bedroom', '2 Bedroom', '3 Bedroom', 'Penthouse', 'General Enquiry'];
-  if (apartmentType && !validTypes.includes(apartmentType)) {
-    errors.push(`Apartment type must be one of: ${validTypes.join(', ')}`);
+  const validTypes = [
+    'Studio', '1 Bedroom', '2 Bedroom', '3 Bedroom', 'Penthouse',
+    'Apartment', 'House', 'Plot', 'Commercial', 'Shop', 'Office', 'General Enquiry'
+  ];
+  const typeToCheck = propertyType || apartmentType;
+  if (typeToCheck && !validTypes.includes(typeToCheck)) {
+    if (typeof typeToCheck !== 'string' || typeToCheck.trim().length < 2) {
+      errors.push(`Property type must be one of: ${validTypes.join(', ')}`);
+    }
+  }
+
+  const validContacts = ['Phone', 'Email', 'WhatsApp'];
+  if (preferredContact && !validContacts.includes(preferredContact)) {
+    errors.push(`Preferred contact must be one of: ${validContacts.join(', ')}`);
   }
 
   if (!message || typeof message !== 'string' || message.trim().length < 5) {

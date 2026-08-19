@@ -59,7 +59,16 @@ const apartmentSchema = new mongoose.Schema(
     isDemo: {
       type: Boolean,
       default: true
-    }
+    },
+    purpose: { type: String, enum: ['Buy', 'Rent'], default: 'Buy' },
+    propertyType: { type: String, enum: ['House', 'Apartment', 'Plot', 'Commercial', 'Shop', 'Office'], default: 'Apartment' },
+    location: {
+      area: { type: String, default: '' },
+      city: { type: String, default: 'Peshawar' }
+    },
+    slug: { type: String, default: '' },
+    featured: { type: Boolean, default: false },
+    agent: { type: String, default: '' }
   },
   {
     timestamps: true

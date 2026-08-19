@@ -21,6 +21,7 @@ import { SectionHeading } from '../components/common/SectionHeading';
 import { PropertyCard } from '../components/property/PropertyCard';
 import { DisclaimerBanner } from '../components/common/DisclaimerBanner';
 import { LightboxModal } from '../components/common/LightboxModal';
+import { SafeImage } from '../components/common/SafeImage';
 import { useProperties } from '../context/PropertyContext';
 import { fallbackGallery } from '../data/demoData';
 
@@ -82,10 +83,12 @@ export const Home = () => {
       <section className="relative min-h-[90vh] flex items-center justify-center bg-emerald-950 overflow-hidden text-cream-100">
         {/* Background Image with Opacity & Gradient */}
         <div className="absolute inset-0 z-0">
-          <img
+          <SafeImage
             src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2000&auto=format&fit=crop"
-            alt="Qatar Heights Architectural Concept"
+            alt="ZamunG Kor Real Estate Concept"
             className="w-full h-full object-cover opacity-35 scale-105 transform motion-safe:animate-pulse transition-opacity duration-1000"
+            fallbackSrc="/images/facade-concept.svg"
+            loading="eager"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/70 to-emerald-950/80" />
           <div className="absolute inset-0 bg-subtle-pattern opacity-40" />
@@ -101,40 +104,63 @@ export const Home = () => {
 
           {/* Main Headings */}
           <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white uppercase leading-tight mb-4 drop-shadow-md">
-            Qatar Heights
+            Find the Right Property for Your Future
           </h1>
 
           <p className="font-serif text-xl sm:text-3xl text-gold-300 font-normal italic tracking-normal mb-6 max-w-3xl">
-            A Modern Address for Better Living
+            ZamunG Kor Real Estate & Builders — Your trusted property partner in Peshawar & KPK
           </p>
+
+          <div className="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-200 text-xs sm:text-sm font-semibold tracking-wider">
+            <span>⚠ Concept Demo — Not the Official ZamunG Kor Website</span>
+          </div>
 
           <p className="text-sm sm:text-lg text-cream-200/90 font-light max-w-2xl leading-relaxed mb-10">
-            Discover thoughtfully presented apartment living in Danish Abad, Peshawar. Explore architectural layouts, planned amenities, and verified project details.
+            Discover thoughtfully presented property listings across Peshawar and KPK. Explore architectural layouts, planned amenities, and verified project details.
           </p>
 
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-            <Button
-              to="/apartments"
-              variant="gold"
-              size="lg"
-              className="w-full sm:w-auto"
-              icon={ArrowRight}
-              iconPosition="right"
-            >
-              Explore Apartments
-            </Button>
-            <Button
-              to="/contact"
-              variant="outlineGold"
-              size="lg"
-              className="w-full sm:w-auto"
-              icon={PhoneCall}
-              iconPosition="left"
-            >
-              Request Information
-            </Button>
-          </div>
+          {/* Property Search Widget */}
+          <form 
+            onSubmit={(e) => {
+              e.preventDefault();
+              const formData = new FormData(e.target);
+              const params = new URLSearchParams();
+              if(formData.get('purpose')) params.append('purpose', formData.get('purpose'));
+              if(formData.get('type') !== 'All Types') params.append('type', formData.get('type'));
+              if(formData.get('location')) params.append('location', formData.get('location'));
+              window.location.href = `/properties?${params.toString()}`;
+            }} 
+            className="w-full max-w-4xl bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-lg shadow-xl flex flex-col sm:flex-row gap-4 items-end mb-10"
+          >
+            <div className="flex-1 w-full text-left">
+              <label className="block text-xs font-semibold text-cream-200 mb-1 uppercase tracking-wider">Purpose</label>
+              <select name="purpose" className="w-full bg-white/90 text-emerald-950 border-0 rounded px-4 py-3 focus:ring-2 focus:ring-gold-500 font-medium">
+                <option value="Buy">Buy</option>
+                <option value="Rent">Rent</option>
+              </select>
+            </div>
+            <div className="flex-1 w-full text-left">
+              <label className="block text-xs font-semibold text-cream-200 mb-1 uppercase tracking-wider">Property Type</label>
+              <select name="type" className="w-full bg-white/90 text-emerald-950 border-0 rounded px-4 py-3 focus:ring-2 focus:ring-gold-500 font-medium">
+                <option value="All Types">All Types</option>
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Plot">Plot</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Shop">Shop</option>
+                <option value="Office">Office</option>
+              </select>
+            </div>
+            <div className="flex-1 w-full text-left">
+              <label className="block text-xs font-semibold text-cream-200 mb-1 uppercase tracking-wider">Location</label>
+              <input name="location" type="text" placeholder="Area, City" className="w-full bg-white/90 text-emerald-950 border-0 rounded px-4 py-3 focus:ring-2 focus:ring-gold-500 font-medium placeholder-charcoal-400" />
+            </div>
+            <div className="w-full sm:w-auto h-full flex items-end">
+              <button type="submit" className="w-full sm:w-auto bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold px-8 py-3 rounded transition-colors flex items-center justify-center gap-2 h-[48px]">
+                Search Properties
+              </button>
+            </div>
+          </form>
 
           {/* Transparent Demo Indicator Banner */}
           <div className="mt-14 pt-6 border-t border-emerald-800/60 max-w-xl text-xs text-cream-300/70 font-light flex items-center justify-center gap-2">
@@ -150,32 +176,32 @@ export const Home = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <span className="text-xs font-semibold tracking-widest uppercase text-gold-700 bg-gold-500/10 px-3 py-1 rounded-full inline-block">
-                Project Overview
+                Agency Overview
               </span>
 
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-emerald-950 leading-tight">
-                Discover Qatar Heights
+                Discover ZamunG Kor Real Estate & Builders
               </h2>
 
               <p className="text-charcoal-700 text-sm sm:text-base leading-relaxed">
-                Qatar Heights is an apartment project concept in Danish Abad, Peshawar, conceptualized to deliver a modern, comfortable, and well-connected residential environment.
+                ZamunG Kor Real Estate & Builders is a premier real estate agency serving Peshawar and KPK, conceptualized to deliver a modern, comfortable, and well-connected residential environment.
               </p>
 
               <p className="text-charcoal-600 text-sm leading-relaxed">
-                This website is designed to help prospective residents explore apartments, amenities, and project information in a transparent, structured format before official booking phases commence.
+                This website is designed to help prospective clients explore properties, services, and project information in a transparent, structured format.
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded bg-white border border-cream-300 shadow-sm">
                   <span className="block text-2xl font-serif font-bold text-emerald-900 mb-1">
-                    Studio - 3 BHK
+                    Demo Properties Listed
                   </span>
-                  <span className="text-xs text-charcoal-500">Planned Residential Layouts</span>
+                  <span className="text-xs text-charcoal-500">Across Peshawar & KPK</span>
                 </div>
 
                 <div className="p-4 rounded bg-white border border-cream-300 shadow-sm">
                   <span className="block text-2xl font-serif font-bold text-emerald-900 mb-1">
-                    Danish Abad
+                    Areas Served (Demo)
                   </span>
                   <span className="text-xs text-charcoal-500">Prime Peshawar Corridor</span>
                 </div>
@@ -183,17 +209,18 @@ export const Home = () => {
 
               <div className="pt-2">
                 <Button to="/about" variant="primary" size="md" icon={ArrowRight} iconPosition="right">
-                  Explore More About Project
+                  Explore More About Us
                 </Button>
               </div>
             </div>
 
             <div className="lg:col-span-6 relative">
               <div className="relative aspect-[4/3] rounded-sm overflow-hidden border border-cream-300 shadow-luxury">
-                <img
+                <SafeImage
                   src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop"
-                  alt="Qatar Heights Interior Living Lounge Concept"
+                  alt="ZamunG Kor Real Estate Interior Concept"
                   className="w-full h-full object-cover"
+                  fallbackSrc="/images/interior-concept.svg"
                 />
               </div>
 
@@ -203,7 +230,7 @@ export const Home = () => {
                   Living Concept
                 </span>
                 <p className="text-xs text-cream-200 leading-snug">
-                  Designed for modern families seeking tranquility and city accessibility in Danish Abad.
+                  Designed for modern families seeking tranquility and city accessibility in Peshawar.
                 </p>
               </div>
             </div>
@@ -211,24 +238,28 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* 3. APARTMENT TYPES PREVIEW */}
+      {/* 3. FEATURED PROPERTIES PREVIEW */}
       <section className="py-20 bg-[#FAF8F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="Residential Living"
-            title="Apartment Types"
+            title="Featured Properties (Demo)"
             subtitle="Explore our thoughtfully designed demo unit categories ranging from compact executive studios to spacious family residences."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {previewApartments.map((apartment) => (
               <PropertyCard key={apartment.id || apartment._id} apartment={apartment} />
             ))}
           </div>
 
+          <p className="text-center text-xs text-charcoal-500 mb-8">
+            All featured properties shown are demonstration listings. Verify details with ZamunG Kor.
+          </p>
+
           <div className="text-center">
-            <Button to="/apartments" variant="outline" size="lg" icon={ArrowRight} iconPosition="right">
-              View All Apartment Listings
+            <Button to="/properties" variant="outline" size="lg" icon={ArrowRight} iconPosition="right">
+              View All Property Listings
             </Button>
           </div>
         </div>
@@ -282,12 +313,12 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* 5. WHY CHOOSE QATAR HEIGHTS */}
+      {/* 5. WHY CHOOSE ZAMUNG KOR */}
       <section className="py-20 bg-white border-y border-cream-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="Project Advantages"
-            title="Why Consider Qatar Heights?"
+            title="Why Consider ZamunG Kor Real Estate & Builders?"
             subtitle="Clear, honest, and benefit-oriented principles designed for transparent resident communication."
           />
 
@@ -297,10 +328,10 @@ export const Home = () => {
                 1
               </div>
               <h3 className="font-serif text-lg font-bold text-emerald-950 mb-2">
-                Convenient Location
+                Convenient Locations
               </h3>
               <p className="text-xs sm:text-sm text-charcoal-600 leading-relaxed">
-                Situated in Danish Abad with straightforward connectivity to Peshawar's central University Road and main transportation corridors.
+                Serving various locations across Peshawar and KPK with straightforward connectivity to main transportation corridors.
               </p>
             </div>
 
@@ -309,10 +340,10 @@ export const Home = () => {
                 2
               </div>
               <h3 className="font-serif text-lg font-bold text-emerald-950 mb-2">
-                Apartment-Focused Living
+                Client-Focused Service
               </h3>
               <p className="text-xs sm:text-sm text-charcoal-600 leading-relaxed">
-                Dedicated residential development designed to prioritize resident privacy, optimized floor layouts, and low maintenance overhead.
+                Dedicated real estate services designed to prioritize client needs, optimized property matching, and smooth transactions.
               </p>
             </div>
 
@@ -324,7 +355,7 @@ export const Home = () => {
                 Accessible Project Information
               </h3>
               <p className="text-xs sm:text-sm text-charcoal-600 leading-relaxed">
-                Direct enquiry pipelines allow prospective buyers to explore verified unit layouts and request current updates directly.
+                Direct enquiry pipelines allow prospective buyers to explore verified property details and request current updates directly.
               </p>
             </div>
           </div>
@@ -337,7 +368,7 @@ export const Home = () => {
           <SectionHeading
             badge="Visual Representation"
             title="Curated Visual Gallery"
-            subtitle="Concept architectural renderings and interior photography representing the Qatar Heights aesthetic."
+            subtitle="Concept architectural renderings and interior photography representing the ZamunG Kor Real Estate aesthetic."
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
@@ -347,10 +378,11 @@ export const Home = () => {
                 onClick={() => handleOpenLightbox(idx)}
                 className="group relative aspect-[4/3] rounded-sm overflow-hidden bg-charcoal-900 cursor-pointer img-zoom-container border border-cream-300"
               >
-                <img
+                <SafeImage
                   src={item.image}
                   alt={item.title}
                   className="w-full h-full object-cover"
+                  fallbackSrc="/images/placeholder-luxury.svg"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-charcoal-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 text-white">
                   <span className="text-[10px] tracking-wider uppercase text-gold-400 font-semibold">
@@ -380,17 +412,17 @@ export const Home = () => {
               </span>
 
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">
-                Danish Abad, Peshawar
+                Areas We Serve (Demo)
               </h2>
 
               <p className="text-xs sm:text-sm text-charcoal-600 leading-relaxed">
-                Danish Abad represents an established urban corridor adjacent to University Town, Peshawar. The area provides convenient access to educational campuses, medical institutions, and commercial districts.
+                ZamunG Kor serves established urban corridors across Peshawar and KPK. The areas provide convenient access to educational campuses, medical institutions, and commercial districts.
               </p>
 
               <div className="p-4 bg-cream-100 rounded border border-cream-300 text-xs text-charcoal-700 space-y-1.5">
                 <span className="font-semibold block text-emerald-950">Area Highlights:</span>
-                <p>• Proximity to University Road & Ring Road transit links</p>
-                <p>• Access to Peshawar educational and healthcare hubs</p>
+                <p>• Proximity to transit links</p>
+                <p>• Access to educational and healthcare hubs</p>
                 <p>• Established residential ambiance with civic infrastructure</p>
               </div>
 
@@ -406,7 +438,7 @@ export const Home = () => {
               <div className="aspect-[16/10] rounded-sm overflow-hidden border border-cream-300 shadow-md bg-cream-200 relative flex flex-col items-center justify-center p-6 text-center">
                 <MapPin className="w-12 h-12 text-gold-600 mb-3 animate-bounce" />
                 <h3 className="font-serif text-xl font-bold text-emerald-950 mb-1">
-                  Danish Abad, Peshawar
+                  Peshawar & KPK
                 </h3>
                 <p className="text-xs text-charcoal-600 max-w-sm mb-4">
                   Map representation for general area orientation. Exact project coordinates subject to official developer verification.
@@ -428,7 +460,7 @@ export const Home = () => {
           </span>
 
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-white mb-6 leading-tight">
-            Interested in an Apartment?
+            Interested in a Property?
           </h2>
 
           <p className="text-sm sm:text-base text-cream-200/90 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -437,10 +469,10 @@ export const Home = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button to="/contact" variant="gold" size="lg" icon={PhoneCall}>
-              Request Information
+              Contact Us
             </Button>
-            <Button to="/apartments" variant="outlineGold" size="lg">
-              Browse Demo Units
+            <Button to="/properties" variant="outlineGold" size="lg">
+              Find a Property
             </Button>
           </div>
         </div>

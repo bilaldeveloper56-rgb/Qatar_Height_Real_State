@@ -35,12 +35,12 @@ export const AdminSettings = () => {
       console.warn('Settings load warning:', err.message);
       // Fallback display
       setSettings({
-        application: 'Qatar Heights Luxury Real Estate MERN Demo',
+        application: 'ZamunG Kor Luxury Real Estate MERN Demo',
         version: '1.0.0',
         environment: 'development',
         database: { mode: 'demo', connected: true, isDemo: true },
         demoModeActive: true,
-        disclaimerNotice: 'Concept Demo — Not the Official Qatar Heights Website.'
+        disclaimerNotice: 'Concept Demo — Not the Official ZamunG Kor Website.'
       });
     } finally {
       setIsLoading(false);
@@ -134,11 +134,11 @@ export const AdminSettings = () => {
             <div className="space-y-3 text-xs">
               <div className="p-3.5 bg-amber-50 rounded border border-amber-200 space-y-1 text-amber-950">
                 <strong className="block text-amber-900 text-xs">Active Mandatory Disclaimer:</strong>
-                <p className="italic">"{settings?.disclaimerNotice || 'Concept Demo — Not the Official Qatar Heights Website.'}"</p>
+                <p className="italic">"{settings?.disclaimerNotice || 'Concept Demo — Not the Official ZamunG Kor Website.'}"</p>
               </div>
 
               <div className="p-3.5 bg-cream-50 rounded border border-cream-200 text-charcoal-700 leading-relaxed">
-                <strong>Management Publication Clause:</strong> Project information, apartment availability, pricing, amenities and contact details must be verified and approved by Qatar Heights management before publication.
+                <strong>Management Publication Clause:</strong> Project information, apartment availability, pricing, amenities and contact details must be verified and approved by ZamunG Kor management before publication.
               </div>
             </div>
           </div>

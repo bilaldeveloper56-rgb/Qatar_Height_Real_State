@@ -78,8 +78,13 @@ export const LightboxModal = ({
       {/* Main Image Container */}
       <div className="relative max-w-5xl max-h-[80vh] px-4 sm:px-12 flex flex-col items-center justify-center">
         <img
-          src={imageUrl}
-          alt={imageCaption || 'Qatar Heights Demo'}
+          src={imageUrl || '/images/placeholder-luxury.svg'}
+          alt={imageCaption || 'ZamunG Kor Demo'}
+          onError={(e) => {
+            if (e.target.src !== '/images/placeholder-luxury.svg') {
+              e.target.src = '/images/placeholder-luxury.svg';
+            }
+          }}
           className="max-h-[75vh] w-auto object-contain rounded-sm shadow-2xl border border-charcoal-800/80 select-none"
         />
         {imageCaption && (

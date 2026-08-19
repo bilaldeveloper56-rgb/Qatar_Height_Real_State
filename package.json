@@ -1,7 +1,7 @@
 {
-  "name": "qatar-heights-mern",
+  "name": "zamungkor-real-estate-mern",
   "version": "1.0.0",
-  "description": "Qatar Heights Luxury Real Estate Concept Sales Demo - MERN Stack",
+  "description": "ZamunG Kor Real Estate & Builders — Concept Sales Demo - MERN Stack",
   "private": true,
   "scripts": {
     "install:all": "npm install && npm install --prefix server && npm install --prefix client",
@@ -21,8 +21,8 @@
     "node",
     "express",
     "peshawar",
-    "qatar-heights",
-    "luxury-apartments"
+    "zamungkor",
+    "property-listings"
   ],
   "author": "MERN Stack Developer",
   "license": "ISC"

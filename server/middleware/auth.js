@@ -12,7 +12,7 @@ const protect = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
       const decoded = jwt.verify(
         token,
-        process.env.JWT_SECRET || 'qatar_heights_secure_demo_jwt_secret_key_2026'
+        process.env.JWT_SECRET || 'zamungkor_secure_demo_jwt_secret_key_2026'
       );
 
       const admin = await DataStore.findAdminById(decoded.id);

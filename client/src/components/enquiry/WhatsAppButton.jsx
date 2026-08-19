@@ -47,7 +47,7 @@ export const WhatsAppButton = ({ unitTitle = null }) => {
 
             <div className="text-xs text-charcoal-700 space-y-2.5 mb-6 leading-relaxed bg-cream-100 p-4 rounded border border-cream-300">
               <p>
-                <strong>Notice:</strong> To preserve compliance and authenticity, this demonstration does not fabricate unauthorized phone numbers for the Qatar Heights project.
+                <strong>Notice:</strong> To preserve compliance and authenticity, this demonstration does not fabricate unauthorized phone numbers for the ZamunG Kor project.
               </p>
               <p>
                 Official direct WhatsApp routing will be enabled upon verified management onboarding and publication approval.

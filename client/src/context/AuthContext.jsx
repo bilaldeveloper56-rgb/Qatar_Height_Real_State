@@ -5,13 +5,13 @@ const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [adminUser, setAdminUser] = useState(null);
-  const [token, setToken] = useState(() => localStorage.getItem('qatar_admin_token') || null);
+  const [token, setToken] = useState(() => localStorage.getItem('zamungkor_admin_token') || null);
   const [isLoading, setIsLoading] = useState(true);
 
   // Verify stored token on mount
   useEffect(() => {
     const verifyAuth = async () => {
-      const savedToken = localStorage.getItem('qatar_admin_token');
+      const savedToken = localStorage.getItem('zamungkor_admin_token');
       if (!savedToken) {
         setIsLoading(false);
         return;
@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
   const login = async (email, password) => {
     const res = await api.login(email, password);
     if (res.success && res.data?.token) {
-      localStorage.setItem('qatar_admin_token', res.data.token);
+      localStorage.setItem('zamungkor_admin_token', res.data.token);
       setToken(res.data.token);
       setAdminUser(res.data);
       return res;
@@ -48,7 +48,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
-    localStorage.removeItem('qatar_admin_token');
+    localStorage.removeItem('zamungkor_admin_token');
     setToken(null);
     setAdminUser(null);
   };

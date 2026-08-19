@@ -10,8 +10,8 @@ export const AdminLogin = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [email, setEmail] = useState('admin@qatarheights.demo');
-  const [password, setPassword] = useState('QatarAdmin2026!');
+  const [email, setEmail] = useState('admin@zamungkor.demo');
+  const [password, setPassword] = useState('ZamunGKor2026!');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -47,13 +47,13 @@ export const AdminLogin = () => {
   };
 
   const handleQuickDemoLogin = async () => {
-    setEmail('admin@qatarheights.demo');
-    setPassword('QatarAdmin2026!');
+    setEmail('admin@zamungkor.demo');
+    setPassword('ZamunGKor2026!');
     setError('');
     setIsLoading(true);
 
     try {
-      await login('admin@qatarheights.demo', 'QatarAdmin2026!');
+      await login('admin@zamungkor.demo', 'ZamunGKor2026!');
       showNotification('Signed in with Demo Administrator profile.', 'success');
       const destination = location.state?.from?.pathname || '/admin';
       navigate(destination, { replace: true });
@@ -97,13 +97,13 @@ export const AdminLogin = () => {
               <Building2 className="w-7 h-7" />
             </div>
             <span className="text-[11px] font-bold tracking-widest uppercase text-gold-700 block mb-1">
-              Qatar Heights
+              ZamunG Kor
             </span>
             <h1 className="font-serif text-2xl font-bold text-emerald-950">
               Management Demo Portal
             </h1>
             <p className="text-xs text-charcoal-500 mt-2 leading-relaxed">
-              Demonstration dashboard for the proposed Qatar Heights property management experience.
+              Demonstration dashboard for the proposed ZamunG Kor property management experience.
             </p>
           </div>
 
@@ -125,7 +125,7 @@ export const AdminLogin = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@qatarheights.demo"
+                  placeholder="admin@zamungkor.demo"
                   className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-cream-50/70 border border-cream-300 rounded-sm focus:outline-none focus:ring-1 focus:ring-gold-500 focus:border-gold-500"
                   required
                 />
@@ -188,11 +188,11 @@ export const AdminLogin = () => {
             <div className="text-[11px] text-charcoal-400 bg-cream-100 p-2.5 rounded border border-cream-200 text-left space-y-1">
               <div className="flex justify-between">
                 <span className="font-semibold text-charcoal-700">Demo User:</span>
-                <code className="text-emerald-900 font-mono">admin@qatarheights.demo</code>
+                <code className="text-emerald-900 font-mono">admin@zamungkor.demo</code>
               </div>
               <div className="flex justify-between">
                 <span className="font-semibold text-charcoal-700">Password:</span>
-                <code className="text-emerald-900 font-mono">QatarAdmin2026!</code>
+                <code className="text-emerald-900 font-mono">ZamunGKor2026!</code>
               </div>
             </div>
           </div>

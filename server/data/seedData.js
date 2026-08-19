@@ -1,8 +1,8 @@
 /**
- * Qatar Heights - Curated Realistic Demo Dataset
+ * ZamunG Kor Real Estate & Builders — Demo Dataset
  * 
  * NOTICE:
- * This dataset contains concept demonstration data for the "Qatar Heights" apartment project in Danish Abad, Peshawar.
+ * This dataset contains concept demonstration data for ZamunG Kor.
  * All units, floor plans, status values, and amenities are demo records (isDemo: true) for portfolio demonstration.
  */
 
@@ -10,175 +10,249 @@ const seedApartments = [
   {
     _id: "apt-101",
     id: "apt-101",
-    title: "Demo Unit A-101 (Studio Executive Suite)",
-    type: "Studio",
-    bedrooms: 0,
-    bathrooms: 1,
-    area: "To be confirmed (Approx. 450 - 550 sq.ft)",
-    floor: 1,
+    title: "Demo Property — 2 Bedroom Apartment (Ground Floor)",
+    type: "2 Bedroom",
+    bedrooms: 2,
+    bathrooms: 2,
+    area: "To be confirmed",
+    floor: 0,
     status: "Available",
     priceNote: "Price: Contact for current information",
     images: [
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1200&auto=format&fit=crop"
     ],
-    features: [
-      "Open-concept living space",
-      "Modern kitchenette nook",
-      "Contemporary bathroom fixtures",
-      "Large double-glazed soundproof window",
-      "High-speed elevator access",
-      "Intercom facility"
-    ],
-    description: "A compact, thoughtfully arranged studio apartment concept situated on the 1st floor. Designed for contemporary urban living with smart space utilization, ambient natural lighting, and premium fixtures.",
+    features: ["Open-concept living space"],
+    description: "A compact, thoughtfully arranged 2 bedroom apartment.",
     isDemo: true,
+    purpose: "Buy",
+    propertyType: "Apartment",
+    location: { area: "Model Town", city: "Peshawar" },
+    slug: "demo-2-bed-apt-ground",
+    featured: true,
     createdAt: new Date("2026-01-10T10:00:00Z"),
     updatedAt: new Date("2026-01-10T10:00:00Z")
   },
   {
     _id: "apt-102",
     id: "apt-102",
-    title: "Demo Unit A-102 (1 Bedroom Urban Residence)",
-    type: "1 Bedroom",
-    bedrooms: 1,
-    bathrooms: 1,
-    area: "To be confirmed (Approx. 750 - 850 sq.ft)",
-    floor: 1,
-    status: "Available",
+    title: "Demo Property — 3 Bedroom House (Model Town)",
+    type: "3 Bedroom",
+    bedrooms: 3,
+    bathrooms: 3,
+    area: "To be confirmed",
+    floor: 0,
+    status: "Reserved",
     priceNote: "Price: Contact for current information",
     images: [
-      "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1502005229762-ee1b2b81e775?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=1200&auto=format&fit=crop"
     ],
-    features: [
-      "Dedicated master bedroom with wardrobe niche",
-      "Spacious open lounge & dining area",
-      "Private balcony access",
-      "Designer kitchen space",
-      "Premium porcelain tile flooring",
-      "24/7 power backup provision"
-    ],
-    description: "An elegant 1-bedroom apartment layout providing a harmonious balance of privacy and entertaining space. Features a distinct living lounge, well-proportioned bedroom, and private balcony.",
+    features: ["Dedicated master bedroom"],
+    description: "An elegant 3-bedroom house layout.",
     isDemo: true,
+    purpose: "Rent",
+    propertyType: "House",
+    location: { area: "Model Town", city: "Peshawar" },
+    slug: "demo-3-bed-house-model-town",
+    featured: false,
     createdAt: new Date("2026-01-12T11:30:00Z"),
     updatedAt: new Date("2026-01-12T11:30:00Z")
   },
   {
     _id: "apt-201",
     id: "apt-201",
-    title: "Demo Unit B-201 (2 Bedroom Premier Corner)",
-    type: "2 Bedroom",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: "To be confirmed (Approx. 1,150 - 1,300 sq.ft)",
-    floor: 2,
-    status: "Available",
+    title: "Demo Property — 5 Marla Plot (DHA)",
+    type: "Plot",
+    bedrooms: 0,
+    bathrooms: 0,
+    area: "5 Marla",
+    floor: 0,
+    status: "Sold",
     priceNote: "Price: Contact for current information",
     images: [
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1600573472591-ee6c563aaec9?q=80&w=1200&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop"
     ],
-    features: [
-      "Corner layout with dual-side natural ventilation",
-      "Master bedroom with attached luxury bath",
-      "Secondary bedroom with adjacent guest bathroom",
-      "Separate utility/laundry area",
-      "Spacious covered balcony with Danish Abad views",
-      "Dedicated covered parking slot allocation"
-    ],
-    description: "A highly sought-after 2-bedroom corner suite concept on the 2nd floor. Boasting expansive natural light, two full bathrooms, generous living quarters, and a dedicated balcony.",
+    features: ["Corner plot"],
+    description: "A highly sought-after 5 Marla plot.",
     isDemo: true,
+    purpose: "Buy",
+    propertyType: "Plot",
+    location: { area: "DHA", city: "Peshawar" },
+    slug: "demo-5-marla-plot-dha",
+    featured: true,
     createdAt: new Date("2026-01-15T09:15:00Z"),
     updatedAt: new Date("2026-01-15T09:15:00Z")
   },
   {
     _id: "apt-203",
     id: "apt-203",
-    title: "Demo Unit B-203 (2 Bedroom Standard Residence)",
-    type: "2 Bedroom",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: "To be confirmed (Approx. 1,100 - 1,220 sq.ft)",
-    floor: 2,
-    status: "Reserved",
+    title: "Demo Property — Commercial Shop (Main Boulevard)",
+    type: "Shop",
+    bedrooms: 0,
+    bathrooms: 1,
+    area: "To be confirmed",
+    floor: 1,
+    status: "Rented",
     priceNote: "Price: Contact for current information",
     images: [
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop"
     ],
-    features: [
-      "Two spacious bedrooms with built-in storage spaces",
-      "Cozy family sitting lounge",
-      "Modern closed kitchen plan",
-      "High ceilings and energy-efficient lighting plan",
-      "CCTV-monitored corridor access"
-    ],
-    description: "Designed for small families and professionals, this 2-bedroom layout offers optimized spatial flow, two bathrooms, and seamless access to central elevator lobbies.",
+    features: ["High footfall area"],
+    description: "Commercial shop on main boulevard.",
     isDemo: true,
+    purpose: "Rent",
+    propertyType: "Shop",
+    location: { area: "Main Boulevard", city: "Peshawar" },
+    slug: "demo-commercial-shop-main",
+    featured: false,
     createdAt: new Date("2026-01-18T14:20:00Z"),
     updatedAt: new Date("2026-01-20T16:00:00Z")
   },
   {
     _id: "apt-301",
     id: "apt-301",
-    title: "Demo Unit C-301 (3 Bedroom Royal Family Suite)",
-    type: "3 Bedroom",
-    bedrooms: 3,
-    bathrooms: 3,
-    area: "To be confirmed (Approx. 1,650 - 1,850 sq.ft)",
+    title: "Demo Property — Executive Office (Business Bay)",
+    type: "Office",
+    bedrooms: 0,
+    bathrooms: 2,
+    area: "To be confirmed",
     floor: 3,
     status: "Available",
     priceNote: "Price: Contact for current information",
     images: [
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1200&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop"
     ],
-    features: [
-      "3 expansive bedrooms with ensuite bathrooms",
-      "Grand formal drawing & family lounge",
-      "Gourmet kitchen with pantry zone",
-      "Dual balconies offering panoramic vistas",
-      "Dedicated domestic staff washroom nook",
-      "Multi-split AC pre-wiring infrastructure"
-    ],
-    description: "A prestigious 3-bedroom family apartment concept featuring expansive living areas, premium sanitary fittings, multi-balcony layouts, and unmatched privacy on the 3rd floor.",
+    features: ["Fully furnished"],
+    description: "A prestigious office space.",
     isDemo: true,
+    purpose: "Rent",
+    propertyType: "Office",
+    location: { area: "Business Bay", city: "Peshawar" },
+    slug: "demo-executive-office",
+    featured: true,
     createdAt: new Date("2026-01-22T08:45:00Z"),
     updatedAt: new Date("2026-01-22T08:45:00Z")
   },
   {
     _id: "apt-401",
     id: "apt-401",
-    title: "Demo Unit D-401 (3 Bedroom Penthouse Suite)",
+    title: "Demo Property — 10 Marla House (Hayatabad)",
     type: "3 Bedroom",
-    bedrooms: 3,
-    bathrooms: 3,
-    area: "To be confirmed (Approx. 1,900 - 2,100 sq.ft)",
-    floor: 4,
-    status: "Sold",
+    bedrooms: 4,
+    bathrooms: 4,
+    area: "10 Marla",
+    floor: 0,
+    status: "Draft",
     priceNote: "Price: Contact for current information",
     images: [
-      "https://images.unsplash.com/photo-1600607687644-c7171b42498b?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=1200&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498b?q=80&w=1200&auto=format&fit=crop"
     ],
-    features: [
-      "Top-floor vantage with elevated Peshawar horizon views",
-      "Master suite with walk-in closet space & private terrace",
-      "Designer architectural ceiling details",
-      "Direct private keycard elevator access",
-      "Two dedicated underground parking bays"
-    ],
-    description: "A luxury penthouse-level 3-bedroom residence demonstrating elevated living standards with expansive terraces, premium finishes, and maximum privacy.",
+    features: ["Lush green lawn"],
+    description: "A luxury 10 Marla house.",
     isDemo: true,
+    purpose: "Buy",
+    propertyType: "House",
+    location: { area: "Hayatabad", city: "Peshawar" },
+    slug: "demo-10-marla-house",
+    featured: false,
     createdAt: new Date("2026-01-25T13:00:00Z"),
     updatedAt: new Date("2026-02-01T10:00:00Z")
   }
+];
+
+const seedAgents = [
+  {
+    _id: "agent-1",
+    id: "agent-1",
+    name: "Demo Agent A",
+    title: "Property Consultant (Demo)",
+    phone: null,
+    email: null,
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop",
+    specialization: "Residential Properties",
+    isDemo: true,
+    active: true,
+    createdAt: new Date()
+  },
+  {
+    _id: "agent-2",
+    id: "agent-2",
+    name: "Demo Agent B",
+    title: "Property Consultant (Demo)",
+    phone: null,
+    email: null,
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop",
+    specialization: "Commercial Properties",
+    isDemo: true,
+    active: true,
+    createdAt: new Date()
+  },
+  {
+    _id: "agent-3",
+    id: "agent-3",
+    name: "Demo Agent C",
+    title: "Property Consultant (Demo)",
+    phone: null,
+    email: null,
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop",
+    specialization: "Investment Consulting",
+    isDemo: true,
+    active: true,
+    createdAt: new Date()
+  }
+];
+
+const seedProjects = [
+  {
+    _id: "proj-1",
+    id: "proj-1",
+    name: "Demo Project — Green View Residencia",
+    type: "Residential",
+    location: { area: "Model Town", city: "Peshawar" },
+    status: "Upcoming",
+    description: "Demo description for an upcoming residential project.",
+    images: ["https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1200&auto=format&fit=crop"],
+    units: "To be confirmed",
+    completionDate: "To be confirmed",
+    isDemo: true,
+    createdAt: new Date()
+  },
+  {
+    _id: "proj-2",
+    id: "proj-2",
+    name: "Demo Project — Horizon Commercial Center",
+    type: "Commercial",
+    location: { area: "Main Boulevard", city: "Peshawar" },
+    status: "Under Construction",
+    description: "Demo description for a commercial building.",
+    images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop"],
+    units: "To be confirmed",
+    completionDate: "To be confirmed",
+    isDemo: true,
+    createdAt: new Date()
+  },
+  {
+    _id: "proj-3",
+    id: "proj-3",
+    name: "Demo Project — ZamunG Villas",
+    type: "Residential",
+    location: { area: "Hayatabad", city: "Peshawar" },
+    status: "Completed",
+    description: "Demo description for completed villas.",
+    images: ["https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop"],
+    units: "To be confirmed",
+    completionDate: "To be confirmed",
+    isDemo: true,
+    createdAt: new Date()
+  }
+];
+
+const seedServices = [
+  { id: "srv-1", title: "Property Sales", description: "Demo service description...", icon: "Building2" },
+  { id: "srv-2", title: "Rentals", description: "Demo service description...", icon: "Building2" },
+  { id: "srv-3", title: "Property Management", description: "Demo service description...", icon: "Building2" },
+  { id: "srv-4", title: "Investment Consulting", description: "Demo service description...", icon: "Building2" },
+  { id: "srv-5", title: "Legal Assistance", description: "Demo service description...", icon: "Building2" },
+  { id: "srv-6", title: "Valuation", description: "Demo service description...", icon: "Building2" }
 ];
 
 const seedAmenities = [
@@ -251,7 +325,7 @@ const seedGallery = [
     title: "Modern Architectural Facade Concept",
     category: "Exterior",
     image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1200&auto=format&fit=crop",
-    altText: "Concept modern exterior facade of Qatar Heights in Danish Abad",
+    altText: "Concept modern exterior facade of ZamunG Kor",
     isDemo: true
   },
   {
@@ -302,10 +376,10 @@ const seedGallery = [
   {
     _id: "gal-7",
     id: "gal-7",
-    title: "Danish Abad, Peshawar Neighborhood Setting",
+    title: "Neighborhood Setting",
     category: "Location",
     image: "https://images.unsplash.com/photo-1577495508048-b635879837f1?q=80&w=1200&auto=format&fit=crop",
-    altText: "Urban perspective of Danish Abad and University Town surroundings in Peshawar",
+    altText: "Urban perspective of surroundings",
     isDemo: true
   },
   {
@@ -331,6 +405,7 @@ const seedEnquiries = [
     message: "Interested in receiving the official brochure and floor plans for a 2-bedroom unit when available.",
     status: "New",
     isDemo: true,
+    preferredContact: "Email",
     createdAt: new Date("2026-02-14T09:30:00Z"),
     updatedAt: new Date("2026-02-14T09:30:00Z")
   },
@@ -342,9 +417,10 @@ const seedEnquiries = [
     email: "ayesha.demo@example.com",
     apartmentType: "3 Bedroom",
     apartmentId: "apt-301",
-    message: "Looking for family accommodation near Danish Abad / University Town corridor. Please notify when booking opens.",
+    message: "Looking for family accommodation. Please notify when booking opens.",
     status: "Contacted",
     isDemo: true,
+    preferredContact: "Email",
     createdAt: new Date("2026-02-15T14:15:00Z"),
     updatedAt: new Date("2026-02-16T10:00:00Z")
   },
@@ -359,6 +435,7 @@ const seedEnquiries = [
     message: "Requesting schedule for potential site visit and details regarding covered parking provisions.",
     status: "Follow-up",
     isDemo: true,
+    preferredContact: "Email",
     createdAt: new Date("2026-02-17T11:45:00Z"),
     updatedAt: new Date("2026-02-17T16:30:00Z")
   }
@@ -366,6 +443,9 @@ const seedEnquiries = [
 
 module.exports = {
   seedApartments,
+  seedAgents,
+  seedProjects,
+  seedServices,
   seedAmenities,
   seedGallery,
   seedEnquiries

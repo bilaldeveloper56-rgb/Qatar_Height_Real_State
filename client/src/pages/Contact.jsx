@@ -15,10 +15,10 @@ export const Contact = () => {
             Connect With Us
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white mb-3">
-            Project Enquiries & Information
+            Contact ZamunG Kor Real Estate & Builders
           </h1>
           <p className="text-xs sm:text-sm text-cream-200/80 max-w-2xl mx-auto leading-relaxed">
-            Submit your enquiry below to receive demonstration brochures, floor plan details, and updates regarding Qatar Heights in Danish Abad, Peshawar.
+            Submit your enquiry below to connect with ZamunG Kor for property details and real estate services in Peshawar.
           </p>
         </div>
       </section>
@@ -32,13 +32,13 @@ export const Contact = () => {
               <div className="bg-white p-6 sm:p-8 rounded-sm border border-cream-300 shadow-sm space-y-6">
                 <div>
                   <span className="text-xs font-semibold tracking-wider uppercase text-gold-700 block mb-1">
-                    Project Office
+                    Agency Office
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-emerald-950">
-                    Qatar Heights
+                    ZamunG Kor Real Estate
                   </h3>
                   <p className="text-xs text-charcoal-600 mt-1">
-                    Danish Abad, Peshawar, Khyber Pakhtunkhwa
+                    Peshawar, Khyber Pakhtunkhwa
                   </p>
                 </div>
 
@@ -46,24 +46,24 @@ export const Contact = () => {
                   <div className="flex items-start gap-3 p-3.5 rounded bg-cream-50 border border-cream-200">
                     <MapPin className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
                     <div>
-                      <strong className="text-emerald-950 block text-xs mb-0.5">Project Location:</strong>
-                      <span className="text-charcoal-700">Danish Abad, University Road Corridor, Peshawar</span>
+                      <strong className="text-emerald-950 block text-xs mb-0.5">Office Location:</strong>
+                      <span className="text-charcoal-700">Contact information to be confirmed by ZamunG Kor.</span>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3 p-3.5 rounded bg-cream-50 border border-cream-200">
                     <Mail className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
                     <div>
-                      <strong className="text-emerald-950 block text-xs mb-0.5">Demo Enquiry Email:</strong>
-                      <span className="text-charcoal-700">enquiry.demo@qatarheights.pk</span>
+                      <strong className="text-emerald-950 block text-xs mb-0.5">Contact Email:</strong>
+                      <span className="text-charcoal-700">Contact information to be confirmed by ZamunG Kor.</span>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3 p-3.5 rounded bg-cream-50 border border-cream-200">
-                    <Clock className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
+                    <Phone className="w-4 h-4 text-gold-700 shrink-0 mt-0.5" />
                     <div>
-                      <strong className="text-emerald-950 block text-xs mb-0.5">Advisory Support Hours:</strong>
-                      <span className="text-charcoal-700">Monday — Saturday: 9:00 AM – 6:00 PM (PKT)</span>
+                      <strong className="text-emerald-950 block text-xs mb-0.5">Phone Number:</strong>
+                      <span className="text-charcoal-700">Contact information to be confirmed by ZamunG Kor.</span>
                     </div>
                   </div>
                 </div>
@@ -82,11 +82,11 @@ export const Contact = () => {
                 <div className="flex items-center gap-2 text-gold-400">
                   <ShieldCheck className="w-5 h-5" />
                   <h4 className="font-serif text-sm font-bold">
-                    Portfolio Demonstration
+                    Demonstration Form
                   </h4>
                 </div>
                 <p className="text-xs text-cream-300/80 leading-relaxed">
-                  Submissions sent through this form are logged in the live full-stack Express & MongoDB backend demo database. You can see your submitted lead immediately in the Admin Dashboard.
+                  This contact form is a demonstration. Submissions are stored in the demo system and are not monitored by ZamunG Kor.
                 </p>
               </div>
             </div>

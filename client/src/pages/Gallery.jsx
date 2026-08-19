@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Eye, Filter, Loader2, Sparkles } from 'lucide-react';
 import { LightboxModal } from '../components/common/LightboxModal';
 import { DisclaimerBanner } from '../components/common/DisclaimerBanner';
+import { SafeImage } from '../components/common/SafeImage';
 import { api } from '../services/api';
 import { fallbackGallery } from '../data/demoData';
 
@@ -51,10 +52,10 @@ export const Gallery = () => {
             Visual Portfolio
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white mb-3">
-            Project Visual Gallery
+            Property Gallery (Demo)
           </h1>
           <p className="text-xs sm:text-sm text-cream-200/80 max-w-2xl mx-auto leading-relaxed">
-            Curated architectural renderings, interior spaces, and neighborhood perspectives representing the Qatar Heights concept in Danish Abad, Peshawar.
+            Illustrative property photography. Images shown are for demonstration purposes only.
           </p>
         </div>
       </section>
@@ -97,11 +98,12 @@ export const Gallery = () => {
                   onClick={() => handleOpenLightbox(idx)}
                   className="group relative aspect-[4/3] rounded-sm overflow-hidden bg-charcoal-900 cursor-pointer img-zoom-container border border-cream-300 shadow-sm"
                 >
-                  <img
+                  <SafeImage
                     src={item.image}
                     alt={item.altText || item.title}
                     className="w-full h-full object-cover"
                     loading="lazy"
+                    fallbackSrc="/images/placeholder-luxury.svg"
                   />
 
                   {/* Gradient Overlay */}

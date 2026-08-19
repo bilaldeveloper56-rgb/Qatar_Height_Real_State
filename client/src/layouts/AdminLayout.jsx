@@ -9,7 +9,7 @@ export const AdminLayout = () => {
 
   const getPageTitle = (path) => {
     if (path === '/admin') return 'Dashboard Overview';
-    if (path.startsWith('/admin/apartments')) return 'Apartment Inventory Management';
+    if (path.startsWith('/admin/apartments') || path.startsWith('/admin/properties')) return 'Property Inventory Management';
     if (path.startsWith('/admin/enquiries')) return 'Customer Enquiries & Leads';
     if (path.startsWith('/admin/gallery')) return 'Gallery & Media Management';
     if (path.startsWith('/admin/settings')) return 'System Diagnostics & Settings';

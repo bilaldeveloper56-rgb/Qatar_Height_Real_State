@@ -1,5 +1,5 @@
 /**
- * DataStore Service for Qatar Heights MERN API
+ * DataStore Service for ZamunG Kor MERN API
  * 
  * Supports both:
  * 1. DATABASE_MODE=mongodb -> Full Mongoose Database operations
@@ -8,7 +8,7 @@
 
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
-const { seedApartments, seedAmenities, seedGallery, seedEnquiries } = require('../data/seedData');
+const { seedApartments, seedAmenities, seedGallery, seedEnquiries, seedAgents, seedProjects } = require('../data/seedData');
 const Apartment = require('../models/Apartment');
 const Enquiry = require('../models/Enquiry');
 const Amenity = require('../models/Amenity');
@@ -20,12 +20,14 @@ let demoApartments = JSON.parse(JSON.stringify(seedApartments));
 let demoAmenities = JSON.parse(JSON.stringify(seedAmenities));
 let demoGallery = JSON.parse(JSON.stringify(seedGallery));
 let demoEnquiries = JSON.parse(JSON.stringify(seedEnquiries));
+let demoAgents = JSON.parse(JSON.stringify(seedAgents));
+let demoProjects = JSON.parse(JSON.stringify(seedProjects));
 let demoAdmin = {
   _id: 'admin-001',
   id: 'admin-001',
-  name: 'Qatar Heights Admin Demo',
-  email: (process.env.ADMIN_EMAIL || 'admin@qatarheights.demo').toLowerCase(),
-  passwordHash: bcrypt.hashSync(process.env.ADMIN_PASSWORD || 'QatarAdmin2026!', 10),
+  name: 'ZamunG Kor Admin Demo',
+  email: (process.env.ADMIN_EMAIL || 'admin@zamungkor.demo').toLowerCase(),
+  passwordHash: bcrypt.hashSync(process.env.ADMIN_PASSWORD || 'ZamunGKor2026!', 10),
   role: 'superadmin',
   isDemo: true,
   createdAt: new Date().toISOString()
@@ -34,12 +36,14 @@ let demoAdmin = {
 const isMongoMode = () => (process.env.DATABASE_MODE || 'demo') === 'mongodb' && mongoose.connection.readyState === 1;
 
 const DataStore = {
-  // ================= APARTMENTS =================
+  // ================= APARTMENTS / PROPERTIES =================
   async getApartments(query = {}) {
-    const { search, type, bedrooms, status, sort, page = 1, limit = 20 } = query;
+    const { search, type, propertyType, purpose, location, bedrooms, status, sort, page = 1, limit = 20 } = query;
     const pageNum = parseInt(page, 10) || 1;
     const limitNum = parseInt(limit, 10) || 20;
     const skip = (pageNum - 1) * limitNum;
+
+    const requestedType = propertyType || type;
 
     if (isMongoMode()) {
       const filter = {};
@@ -49,9 +53,28 @@ const DataStore = {
           { description: { $regex: search, $options: 'i' } }
         ];
       }
-      if (type && type !== 'All') filter.type = type;
-      if (bedrooms !== undefined && bedrooms !== 'All' && bedrooms !== '') {
-        filter.bedrooms = Number(bedrooms);
+      if (requestedType && requestedType !== 'All' && requestedType !== 'All Types') {
+        filter.$or = [
+          { propertyType: requestedType },
+          { type: requestedType }
+        ];
+      }
+      if (purpose && purpose !== 'All') {
+        filter.purpose = purpose;
+      }
+      if (location && location.trim()) {
+        filter.$or = [
+          { 'location.area': { $regex: location.trim(), $options: 'i' } },
+          { 'location.city': { $regex: location.trim(), $options: 'i' } },
+          { title: { $regex: location.trim(), $options: 'i' } }
+        ];
+      }
+      if (bedrooms !== undefined && bedrooms !== 'All' && bedrooms !== 'Any' && bedrooms !== '') {
+        if (bedrooms === '4+') {
+          filter.bedrooms = { $gte: 4 };
+        } else {
+          filter.bedrooms = Number(bedrooms);
+        }
       }
       if (status && status !== 'All') filter.status = status;
 
@@ -83,17 +106,36 @@ const DataStore = {
     if (search) {
       const q = search.toLowerCase();
       filtered = filtered.filter(
-        a => a.title.toLowerCase().includes(q) || (a.description && a.description.toLowerCase().includes(q))
+        a => a.title?.toLowerCase().includes(q) || (a.description && a.description.toLowerCase().includes(q))
       );
     }
-    if (type && type !== 'All') {
-      filtered = filtered.filter(a => a.type.toLowerCase() === type.toLowerCase());
+    if (requestedType && requestedType !== 'All' && requestedType !== 'All Types') {
+      filtered = filtered.filter(
+        a => (a.propertyType && a.propertyType.toLowerCase() === requestedType.toLowerCase()) ||
+             (a.type && a.type.toLowerCase() === requestedType.toLowerCase())
+      );
     }
-    if (bedrooms !== undefined && bedrooms !== 'All' && bedrooms !== '') {
-      filtered = filtered.filter(a => a.bedrooms === Number(bedrooms));
+    if (purpose && purpose !== 'All') {
+      filtered = filtered.filter(a => a.purpose?.toLowerCase() === purpose.toLowerCase());
+    }
+    if (location && location.trim()) {
+      const lq = location.trim().toLowerCase();
+      filtered = filtered.filter(a => {
+        const areaMatch = a.location?.area?.toLowerCase().includes(lq);
+        const cityMatch = a.location?.city?.toLowerCase().includes(lq);
+        const titleMatch = a.title?.toLowerCase().includes(lq);
+        return areaMatch || cityMatch || titleMatch;
+      });
+    }
+    if (bedrooms !== undefined && bedrooms !== 'All' && bedrooms !== 'Any' && bedrooms !== '') {
+      if (bedrooms === '4+') {
+        filtered = filtered.filter(a => (a.bedrooms || 0) >= 4);
+      } else {
+        filtered = filtered.filter(a => a.bedrooms === Number(bedrooms));
+      }
     }
     if (status && status !== 'All') {
-      filtered = filtered.filter(a => a.status.toLowerCase() === status.toLowerCase());
+      filtered = filtered.filter(a => a.status?.toLowerCase() === status.toLowerCase());
     }
 
     // Sorting
@@ -242,8 +284,11 @@ const DataStore = {
       name: data.name,
       phone: data.phone,
       email: data.email,
-      apartmentType: data.apartmentType || 'General Enquiry',
-      apartmentId: data.apartmentId || null,
+      preferredContact: data.preferredContact || 'Phone',
+      apartmentType: data.propertyType || data.apartmentType || 'General Enquiry',
+      propertyType: data.propertyType || data.apartmentType || 'General Enquiry',
+      apartmentId: data.propertyId || data.apartmentId || null,
+      propertyId: data.propertyId || data.apartmentId || null,
       message: data.message,
       status: 'New',
       isDemo: true,
@@ -323,6 +368,14 @@ const DataStore = {
       return demoGallery.filter(g => g.category.toLowerCase() === category.toLowerCase());
     }
     return [...demoGallery];
+  },
+
+  async getAgents() {
+    return { data: JSON.parse(JSON.stringify(demoAgents || seedAgents || [])), total: (demoAgents || seedAgents || []).length };
+  },
+
+  async getProjects() {
+    return { data: JSON.parse(JSON.stringify(demoProjects || seedProjects || [])), total: (demoProjects || seedProjects || []).length };
   },
 
   async addGalleryItem(data) {

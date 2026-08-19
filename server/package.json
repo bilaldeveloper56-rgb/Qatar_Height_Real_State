@@ -1,7 +1,7 @@
 {
-  "name": "qatar-heights-server",
+  "name": "zamungkor-server",
   "version": "1.0.0",
-  "description": "Backend API for Qatar Heights Concept Demo",
+  "description": "REST API for ZamunG Kor Real Estate",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

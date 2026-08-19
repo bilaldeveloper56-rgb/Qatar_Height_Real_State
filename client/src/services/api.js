@@ -1,5 +1,5 @@
 /**
- * Centralized, Robust API Client for Qatar Heights Real Estate Demo
+ * Centralized, Robust API Client for ZamunG Kor Real Estate Demo
  * 
  * Guarantees:
  * - Safe response parsing without "Unexpected end of JSON input" crashes
@@ -66,14 +66,17 @@ let localEnquiries = [
  * Universal safe fetch wrapper that handles network drops, invalid JSON, and status codes
  */
 const fetchJson = async (endpoint, options = {}) => {
-  const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  let cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  if (BASE_URL.endsWith('/api') && cleanEndpoint.startsWith('/api/')) {
+    cleanEndpoint = cleanEndpoint.substring(4);
+  }
   const url = endpoint.startsWith('http') ? endpoint : `${BASE_URL}${cleanEndpoint}`;
 
   const defaultHeaders = {
     'Content-Type': 'application/json'
   };
 
-  const token = localStorage.getItem('qatar_admin_token');
+  const token = localStorage.getItem('zamungkor_admin_token');
   if (token) {
     defaultHeaders['Authorization'] = `Bearer ${token}`;
   }
@@ -470,11 +473,11 @@ export const api = {
 
     // If server is offline or proxy failed, provide seamless fallback for default demo admin
     if (res.isNetworkError || res.status === 0 || res.status >= 500) {
-      if (cleanEmail === 'admin@qatarheights.demo' && cleanPass === 'QatarAdmin2026!') {
+      if (cleanEmail === 'admin@zamungkor.demo' && cleanPass === 'ZamunGKor2026!') {
         const demoSession = {
           id: 'admin-001',
-          name: 'Qatar Heights Admin Demo',
-          email: 'admin@qatarheights.demo',
+          name: 'ZamunG Kor Admin Demo',
+          email: 'admin@zamungkor.demo',
           role: 'superadmin',
           isDemo: true,
           token: 'demo-local-session-jwt-token'
@@ -491,7 +494,7 @@ export const api = {
   },
 
   async getMe() {
-    const token = localStorage.getItem('qatar_admin_token');
+    const token = localStorage.getItem('zamungkor_admin_token');
     if (!token) throw new Error('No authentication token found');
 
     if (token === 'demo-local-session-jwt-token') {
@@ -499,8 +502,8 @@ export const api = {
         success: true,
         data: {
           id: 'admin-001',
-          name: 'Qatar Heights Admin Demo',
-          email: 'admin@qatarheights.demo',
+          name: 'ZamunG Kor Admin Demo',
+          email: 'admin@zamungkor.demo',
           role: 'superadmin',
           isDemo: true
         }
@@ -517,8 +520,8 @@ export const api = {
         success: true,
         data: {
           id: 'admin-001',
-          name: 'Qatar Heights Admin Demo',
-          email: 'admin@qatarheights.demo',
+          name: 'ZamunG Kor Admin Demo',
+          email: 'admin@zamungkor.demo',
           role: 'superadmin',
           isDemo: true
         }
@@ -538,13 +541,13 @@ export const api = {
     return {
       success: true,
       data: {
-        application: 'Qatar Heights Luxury Real Estate MERN Demo',
+        application: 'ZamunG Kor Luxury Real Estate MERN Demo',
         version: '1.0.0',
         environment: 'development',
         database: { mode: 'demo', connected: true, isDemo: true },
         demoModeActive: true,
-        disclaimerNotice: 'Concept Demo — Not the Official Qatar Heights Website.',
-        complianceNote: 'Project information, apartment availability, pricing, amenities and contact details must be verified and approved by Qatar Heights management before publication.'
+        disclaimerNotice: 'Concept Demo — Not the Official ZamunG Kor Website.',
+        complianceNote: 'Project information, property availability, pricing, amenities and contact details must be verified and approved by ZamunG Kor management before publication.'
       }
     };
   },
@@ -567,5 +570,31 @@ export const api = {
       success: true,
       message: 'Demo dataset successfully reset to default baseline.'
     };
+  },
+
+  // ================= PROPERTIES ALIASES =================
+  getProperties(params) {
+    return this.getApartments(params);
+  },
+  getPropertyById(id) {
+    return this.getApartmentById(id);
+  },
+  createProperty(data) {
+    return this.createApartment(data);
+  },
+  updateProperty(id, data) {
+    return this.updateApartment(id, data);
+  },
+  deleteProperty(id) {
+    return this.deleteApartment(id);
+  },
+  getAgents() {
+    return getAgents();
+  },
+  getProjects() {
+    return getProjects();
   }
 };
+
+export const getAgents = () => fetchJson('/agents');
+export const getProjects = () => fetchJson('/projects');

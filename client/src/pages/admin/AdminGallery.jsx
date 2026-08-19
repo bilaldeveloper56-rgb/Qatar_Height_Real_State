@@ -8,6 +8,7 @@ import {
   X
 } from 'lucide-react';
 import { Badge } from '../../components/common/Badge';
+import { SafeImage } from '../../components/common/SafeImage';
 import { ConfirmModal } from '../../components/admin/ConfirmModal';
 import { api } from '../../services/api';
 import { useNotification } from '../../context/NotificationContext';
@@ -154,10 +155,11 @@ export const AdminGallery = () => {
                 className="bg-white rounded-sm border border-cream-300 shadow-sm overflow-hidden flex flex-col justify-between group"
               >
                 <div className="relative aspect-[4/3] bg-charcoal-900">
-                  <img
+                  <SafeImage
                     src={photo.image}
                     alt={photo.title}
                     className="w-full h-full object-cover"
+                    fallbackSrc="/images/placeholder-luxury.svg"
                   />
                   <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] uppercase font-bold bg-emerald-950/80 text-gold-300 backdrop-blur-sm">
                     {photo.category}

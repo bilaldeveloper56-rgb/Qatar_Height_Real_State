@@ -4,7 +4,7 @@ const DataStore = require('../services/dataStore');
 const generateToken = (id) => {
   return jwt.sign(
     { id },
-    process.env.JWT_SECRET || 'qatar_heights_secure_demo_jwt_secret_key_2026',
+    process.env.JWT_SECRET || 'zamungkor_secure_demo_jwt_secret_key_2026',
     { expiresIn: '7d' }
   );
 };

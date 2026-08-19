@@ -14,6 +14,8 @@ const galleryRoutes = require('./routes/galleryRoutes');
 const authRoutes = require('./routes/authRoutes');
 const statsRoutes = require('./routes/statsRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const agentRoutes = require('./routes/agentRoutes');
+const projectRoutes = require('./routes/projectRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -72,32 +74,38 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({
     success: true,
     status: 'operational',
-    service: 'Qatar Heights Real Estate REST API',
+    service: 'ZamunG Kor Real Estate REST API',
     version: '1.0.0',
     database: dbStatus,
     timestamp: new Date().toISOString(),
-    demoNotice: 'Concept Demo — Not the Official Qatar Heights Website.'
+    demoNotice: 'Concept Demo — Not the Official ZamunG Kor Website.'
   });
 });
 
 // API Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/properties', apartmentRoutes);
 app.use('/api/apartments', apartmentRoutes);
 app.use('/api/enquiries', enquiryRoutes);
 app.use('/api/amenities', amenityRoutes);
 app.use('/api/gallery', galleryRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/agents', agentRoutes);
+app.use('/api/projects', projectRoutes);
 
 // Root fallback notice
 app.get('/', (req, res) => {
   res.status(200).json({
-    message: 'Qatar Heights Luxury Real Estate MERN API Server',
-    demoNotice: 'Concept Demo — Not the Official Qatar Heights Website.',
+    message: 'ZamunG Kor Luxury Real Estate MERN API Server',
+    demoNotice: 'Concept Demo — Not the Official ZamunG Kor Website.',
     docs: {
       health: '/api/health',
+      properties: '/api/properties',
       apartments: '/api/apartments',
-      amenities: '/api/amenities',
+      agents: '/api/agents',
+      projects: '/api/projects',
+      enquiries: '/api/enquiries',
       gallery: '/api/gallery',
       stats: '/api/stats'
     }
@@ -120,8 +128,8 @@ const startServer = async () => {
   try {
     await connectDB();
     app.listen(PORT, '0.0.0.0', () => {
-      console.log(`[Qatar Heights API] Server running on port ${PORT} (host: 0.0.0.0)`);
-      console.log(`[Demo Notice] Concept Demo — Not the Official Qatar Heights Website.`);
+      console.log(`[ZamunG Kor API] Server running on port ${PORT} (host: 0.0.0.0)`);
+      console.log(`[Demo Notice] Concept Demo — Not the Official ZamunG Kor Website.`);
     });
   } catch (error) {
     console.error('Failed to start server:', error.message);

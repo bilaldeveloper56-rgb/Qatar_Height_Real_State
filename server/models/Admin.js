@@ -6,7 +6,7 @@ const adminSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      default: 'Qatar Heights Admin'
+      default: 'ZamunG Kor Admin'
     },
     email: {
       type: String,

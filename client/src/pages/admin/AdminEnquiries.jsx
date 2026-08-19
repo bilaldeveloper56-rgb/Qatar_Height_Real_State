@@ -197,6 +197,11 @@ export const AdminEnquiries = () => {
                             <Mail className="w-3 h-3 text-gold-700" />
                             {enq.email}
                           </span>
+                          {enq.preferredContact && (
+                            <span className="block mt-1 text-[10px] font-medium text-emerald-900 bg-emerald-100/50 inline-block px-1.5 py-0.5 rounded">
+                              Prefers: {enq.preferredContact}
+                            </span>
+                          )}
                         </div>
                       </td>
 

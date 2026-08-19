@@ -24,7 +24,7 @@ export const AdminSidebar = ({ isOpen, onClose }) => {
 
   const navItems = [
     { name: 'Dashboard', path: '/admin', icon: LayoutDashboard, end: true },
-    { name: 'Apartments', path: '/admin/apartments', icon: Building2 },
+    { name: 'Properties', path: '/admin/apartments', icon: Building2 },
     { name: 'Enquiries', path: '/admin/enquiries', icon: Inbox },
     { name: 'Gallery', path: '/admin/gallery', icon: ImageIcon },
     { name: 'Settings & System', path: '/admin/settings', icon: Settings }
@@ -57,7 +57,7 @@ export const AdminSidebar = ({ isOpen, onClose }) => {
                   Admin Portal
                 </span>
                 <span className="text-[10px] tracking-wider uppercase text-gold-400 font-medium">
-                  Qatar Heights Demo
+                  ZamunG Kor Demo
                 </span>
               </div>
             </div>
@@ -109,7 +109,7 @@ export const AdminSidebar = ({ isOpen, onClose }) => {
                 {adminUser?.name || 'Administrator'}
               </span>
               <span className="text-[10px] text-cream-400 truncate block">
-                {adminUser?.email || 'admin@qatarheights.demo'}
+                {adminUser?.email || 'admin@zamungkor.demo'}
               </span>
             </div>
           </div>

@@ -11,6 +11,7 @@ import {
   Filter
 } from 'lucide-react';
 import { Badge } from '../../components/common/Badge';
+import { SafeImage } from '../../components/common/SafeImage';
 import { ApartmentModal } from '../../components/admin/ApartmentModal';
 import { ConfirmModal } from '../../components/admin/ConfirmModal';
 import { api } from '../../services/api';
@@ -51,7 +52,7 @@ export const AdminApartments = () => {
         setApartments(res.data);
       }
     } catch (err) {
-      showNotification(err.message || 'Failed to load apartments', 'error');
+      showNotification(err.message || 'Failed to load properties', 'error');
     } finally {
       setIsLoading(false);
     }
@@ -67,17 +68,17 @@ export const AdminApartments = () => {
       if (modalState.apartment) {
         const id = modalState.apartment.id || modalState.apartment._id;
         await api.updateApartment(id, formData);
-        showNotification('Demo apartment updated successfully!', 'success');
+        showNotification('Demo property updated successfully!', 'success');
       } else {
         await api.createApartment(formData);
-        showNotification('New demo apartment created!', 'success');
+        showNotification('New demo property created!', 'success');
       }
       setModalState({ isOpen: false, apartment: null });
       loadApartments();
       refreshGlobalApartments();
       fetchStats();
     } catch (err) {
-      showNotification(err.message || 'Failed to save apartment', 'error');
+      showNotification(err.message || 'Failed to save property', 'error');
     } finally {
       setIsSaving(false);
     }
@@ -88,13 +89,13 @@ export const AdminApartments = () => {
     setIsSaving(true);
     try {
       await api.deleteApartment(deleteConfirm.apartmentId);
-      showNotification('Demo apartment removed successfully.', 'success');
+      showNotification('Demo property removed successfully.', 'success');
       setDeleteConfirm({ isOpen: false, apartmentId: null, title: '' });
       loadApartments();
       refreshGlobalApartments();
       fetchStats();
     } catch (err) {
-      showNotification(err.message || 'Failed to delete apartment', 'error');
+      showNotification(err.message || 'Failed to delete property', 'error');
     } finally {
       setIsSaving(false);
     }
@@ -119,7 +120,7 @@ export const AdminApartments = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-serif text-2xl font-bold text-emerald-950">
-            Apartment Inventory
+            Properties Management
           </h2>
           <p className="text-xs text-charcoal-500 mt-0.5">
             Manage demo listings, unit floor assignments, and reservation statuses.
@@ -131,7 +132,7 @@ export const AdminApartments = () => {
           className="px-4 py-2.5 bg-emerald-900 hover:bg-emerald-800 text-cream-100 font-semibold text-xs rounded flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4 text-gold-400" />
-          <span>Add Demo Apartment</span>
+          <span>Add Demo Property</span>
         </button>
       </div>
 
@@ -143,7 +144,7 @@ export const AdminApartments = () => {
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search apartment title or unit number..."
+            placeholder="Search property title or unit number..."
             className="w-full pl-9 pr-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded focus:outline-none focus:ring-1 focus:ring-gold-500"
           />
         </div>
@@ -155,11 +156,16 @@ export const AdminApartments = () => {
             className="px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded focus:outline-none focus:ring-1 focus:ring-gold-500"
           >
             <option value="All">All Types</option>
+            <option value="Apartment">Apartment</option>
+            <option value="House">House</option>
+            <option value="Plot">Plot</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Shop">Shop</option>
+            <option value="Office">Office</option>
             <option value="Studio">Studio</option>
             <option value="1 Bedroom">1 Bedroom</option>
             <option value="2 Bedroom">2 Bedroom</option>
             <option value="3 Bedroom">3 Bedroom</option>
-            <option value="Penthouse">Penthouse</option>
           </select>
 
           <select
@@ -168,31 +174,35 @@ export const AdminApartments = () => {
             className="px-3 py-2 text-xs bg-cream-50 border border-cream-300 rounded focus:outline-none focus:ring-1 focus:ring-gold-500"
           >
             <option value="All">All Statuses</option>
-            <option value="Available">Available (Demo)</option>
-            <option value="Reserved">Reserved (Demo)</option>
-            <option value="Sold">Sold (Demo)</option>
+            <option value="Available">Available</option>
+            <option value="Reserved">Reserved</option>
+            <option value="Sold">Sold</option>
+            <option value="Rented">Rented</option>
+            <option value="Draft">Draft</option>
           </select>
         </div>
       </div>
 
-      {/* Apartments Table */}
+      {/* Properties Table */}
       <div className="bg-white rounded-sm border border-cream-300 shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="py-20 text-center flex flex-col items-center justify-center">
             <Loader2 className="w-8 h-8 text-gold-600 animate-spin mb-3" />
-            <p className="text-xs text-charcoal-600">Loading apartments inventory...</p>
+            <p className="text-xs text-charcoal-600">Loading properties inventory...</p>
           </div>
         ) : apartments.length === 0 ? (
           <div className="py-16 text-center text-xs text-charcoal-600">
-            No demo apartments found matching current filters.
+            No demo properties found matching current filters.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-cream-100/80 text-charcoal-700 uppercase tracking-wider text-[11px] border-b border-cream-300">
                 <tr>
-                  <th className="py-3 px-4">Apartment Title</th>
+                  <th className="py-3 px-4">Property Title</th>
+                  <th className="py-3 px-4">Purpose</th>
                   <th className="py-3 px-4">Type</th>
+                  <th className="py-3 px-4">Location</th>
                   <th className="py-3 px-4">Floor</th>
                   <th className="py-3 px-4">Beds / Baths</th>
                   <th className="py-3 px-4">Status</th>
@@ -212,11 +222,14 @@ export const AdminApartments = () => {
                     <tr key={aptId} className="hover:bg-cream-50/70 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <img
-                            src={apt.images?.[0] || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=200&auto=format&fit=crop'}
-                            alt={apt.title}
-                            className="w-10 h-10 object-cover rounded shrink-0 border border-cream-300"
-                          />
+                          <div className="w-10 h-10 rounded shrink-0 overflow-hidden border border-cream-300">
+                            <SafeImage
+                              src={apt.images?.[0]}
+                              alt={apt.title}
+                              className="w-full h-full object-cover"
+                              fallbackSrc="/images/placeholder-luxury.svg"
+                            />
+                          </div>
                           <div className="min-w-0">
                             <span className="font-semibold text-emerald-950 block truncate max-w-xs sm:max-w-sm">
                               {apt.title}
@@ -228,16 +241,30 @@ export const AdminApartments = () => {
                         </div>
                       </td>
 
+                      <td className="py-3.5 px-4">
+                        {apt.purpose ? (
+                          <Badge variant={apt.purpose === 'Rent' ? 'emerald' : 'gold'} size="xs">
+                            {apt.purpose}
+                          </Badge>
+                        ) : (
+                          <span className="text-charcoal-400">-</span>
+                        )}
+                      </td>
+
                       <td className="py-3.5 px-4 font-medium text-charcoal-800">
-                        {apt.type}
+                        {apt.propertyType || apt.type}
                       </td>
 
                       <td className="py-3.5 px-4 text-charcoal-700">
-                        Floor {apt.floor}
+                        {apt.location?.area || '-'}
+                      </td>
+
+                      <td className="py-3.5 px-4 text-charcoal-700">
+                        {apt.floor ? `Floor ${apt.floor}` : '-'}
                       </td>
 
                       <td className="py-3.5 px-4 text-charcoal-600">
-                        {apt.bedrooms === 0 ? 'Studio' : `${apt.bedrooms} Bed`} / {apt.bathrooms} Bath
+                        {apt.bedrooms === 0 ? 'Studio' : apt.bedrooms ? `${apt.bedrooms} Bed` : '-'} / {apt.bathrooms ? `${apt.bathrooms} Bath` : '-'}
                       </td>
 
                       <td className="py-3.5 px-4">
@@ -250,6 +277,8 @@ export const AdminApartments = () => {
                             <option value="Available">Available</option>
                             <option value="Reserved">Reserved</option>
                             <option value="Sold">Sold</option>
+                            <option value="Rented">Rented</option>
+                            <option value="Draft">Draft</option>
                           </select>
                         </div>
                       </td>
@@ -257,7 +286,7 @@ export const AdminApartments = () => {
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <a
-                            href={`/apartments/${aptId}`}
+                            href={`/properties/${aptId}`}
                             target="_blank"
                             rel="noreferrer"
                             className="p-1.5 text-charcoal-500 hover:text-emerald-900 hover:bg-cream-100 rounded"
@@ -269,7 +298,7 @@ export const AdminApartments = () => {
                           <button
                             onClick={() => setModalState({ isOpen: true, apartment: apt })}
                             className="p-1.5 text-charcoal-600 hover:text-gold-700 hover:bg-cream-100 rounded"
-                            title="Edit Apartment"
+                            title="Edit Property"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
@@ -283,7 +312,7 @@ export const AdminApartments = () => {
                               })
                             }
                             className="p-1.5 text-red-600 hover:text-red-800 hover:bg-red-50 rounded"
-                            title="Delete Demo Apartment"
+                            title="Delete Demo Property"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -312,7 +341,7 @@ export const AdminApartments = () => {
         isOpen={deleteConfirm.isOpen}
         onClose={() => setDeleteConfirm({ isOpen: false, apartmentId: null, title: '' })}
         onConfirm={handleDelete}
-        title="Delete Demo Apartment"
+        title="Delete Demo Property"
         message={`Are you sure you want to delete "${deleteConfirm.title}" from the demo dataset?`}
         confirmText="Yes, Delete"
         isLoading={isSaving}

@@ -14,11 +14,11 @@ export const DisclaimerBanner = ({
               Demo Concept
             </span>
             <span>
-              <strong>Notice:</strong> This is a portfolio concept demonstration created by a MERN Stack Developer — <em>Not the Official Qatar Heights Website</em>.
+              <strong>Notice:</strong> This is a portfolio concept demonstration created by a MERN Stack Developer — <em>Not the Official ZamunG Kor Real Estate & Builders Website</em>.
             </span>
           </div>
           <span className="text-[11px] text-cream-400/70 hidden md:inline">
-            Danish Abad, Peshawar Project Concept
+            Peshawar Project Concept
           </span>
         </div>
       </div>
@@ -30,7 +30,7 @@ export const DisclaimerBanner = ({
       <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
       <div className="leading-relaxed">
         <strong className="font-semibold block text-amber-900 mb-0.5">Project Information Disclaimer</strong>
-        Information shown in this demo (including availability, floor plans, amenities, and specifications) is for concept demonstration purposes only and must be verified and approved by Qatar Heights project management before publication.
+        Information shown in this demo (including availability, floor plans, amenities, and specifications) is for concept demonstration purposes only and must be verified and approved by ZamunG Kor Real Estate & Builders project management before publication.
       </div>
     </div>
   );

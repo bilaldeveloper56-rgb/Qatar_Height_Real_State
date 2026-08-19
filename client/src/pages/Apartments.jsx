@@ -93,7 +93,7 @@ export const Apartments = () => {
       <section className="py-16 bg-emerald-950 text-cream-100 border-b border-emerald-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-xs font-semibold tracking-widest uppercase text-gold-400 block mb-2">
-            Qatar Heights • Danish Abad, Peshawar
+            ZamunG Kor Real Estate & Builders • Peshawar
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white mb-3">
             Apartment Listings
