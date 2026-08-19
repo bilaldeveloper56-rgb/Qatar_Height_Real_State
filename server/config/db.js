@@ -11,6 +11,28 @@ const connectDB = async () => {
       });
       isConnected = true;
       console.log(`[DATABASE_MODE: MONGODB] Connected to MongoDB: ${conn.connection.host}`);
+      
+      // Auto-seed default admin account into MongoDB if missing
+      try {
+        const Admin = require('../models/Admin');
+        const adminEmail = (process.env.ADMIN_EMAIL || 'admin@zamungkor.demo').toLowerCase().trim();
+        const adminPassword = process.env.ADMIN_PASSWORD || 'ZamunGKor2026!';
+        const existing = await Admin.findOne({ email: adminEmail });
+        if (!existing) {
+          console.log(`[Auto-Seed] Initializing default admin '${adminEmail}' in MongoDB...`);
+          await Admin.create({
+            name: 'ZamunG Kor Admin Demo',
+            email: adminEmail,
+            password: adminPassword,
+            role: 'superadmin',
+            isDemo: true
+          });
+          console.log(`[Auto-Seed] Default admin initialized successfully.`);
+        }
+      } catch (seedErr) {
+        console.warn(`[Auto-Seed Notice]: ${seedErr.message}`);
+      }
+
       return true;
     } catch (error) {
       isConnected = false;

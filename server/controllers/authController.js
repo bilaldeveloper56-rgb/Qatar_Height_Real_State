@@ -14,7 +14,16 @@ const generateToken = (id) => {
 // @access  Public (Rate limited)
 const loginAdmin = async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const email = (req.body.email || '').trim().toLowerCase();
+    const password = (req.body.password || '').trim();
+
+    if (!email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: 'Both email and password are required'
+      });
+    }
+
     const admin = await DataStore.findAdminByEmail(email);
 
     if (!admin) {
